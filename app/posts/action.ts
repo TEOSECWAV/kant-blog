@@ -13,7 +13,7 @@ export async function createPost(
   // 테스트용
   await new Promise<void>((resolve) => setTimeout(resolve, 2000));
 
-  const title = String(formData.get("title")).trim();
+  const title = String(formData.get("title") || "").trim();
   const content = String(formData.get("content") || "").trim();
 
   // 제목, 내용 확인
